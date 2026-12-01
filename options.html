@@ -2,33 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KirakuStore options</title>
-<style>
-  :root { color-scheme: dark light; }
-  body { max-width: 520px; margin: 48px auto; padding: 0 20px; font: 15px/1.55 system-ui, sans-serif; background: #04050a; color: #f2f3f6; }
-  @media (prefers-color-scheme: light) { body { background: #fbfbfa; color: #111; } }
-  h1 { margin: 0 0 8px; font: 400 34px/1 Georgia, "Iowan Old Style", serif; letter-spacing: -.03em; }
-  label { display: block; margin: 18px 0 5px; font-size: 13px; opacity: .8; }
-  input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(128,128,140,.35); background: transparent; color: inherit; font: inherit; outline: 0; transition: border-color .2s, box-shadow .25s; }
-  input:focus { border-color: currentColor; box-shadow: 0 0 0 3px rgba(128,128,140,.25); }
-  button { margin: 14px 8px 0 0; padding: 10px 18px; border-radius: 10px; border: 1px solid transparent; background: #f2f3f6; color: #04050a; font: inherit; font-weight: 600; cursor: pointer; transition: transform .3s; }
-  button#test { background: transparent; color: inherit; border-color: rgba(128,128,140,.5); }
-  @media (prefers-color-scheme: light) { button { background: #111; color: #fff; } button#test { background: transparent; color: #111; } }
-  button:hover { transform: translateY(-1px); }
-  p.hint { opacity: .7; font-size: 13px; }
-  #msg { min-height: 20px; }
-</style>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="options.css">
 </head>
 <body>
-<h1>KirakuStore</h1>
-<p class="hint">Create a token in KirakuStore under AI tools. It is stored only on this device.</p>
-<label for="token">Token</label>
-<input id="token" type="password" autocomplete="off" placeholder="kk_...">
-<label for="prefix">Shortcut prefix</label>
-<input id="prefix" maxlength="4" placeholder=";;">
-<p class="hint">Type the prefix, a keyword, then Space or Tab. Match the prefix in KirakuStore Settings.</p>
-<button id="save" type="button">Save</button><button id="test" type="button">Test token</button>
-<p id="msg" role="status"></p>
+<main>
+  <h1>KirakuStore</h1>
+  <p class="lead">Connect this browser to your library.</p>
+
+  <ol class="steps">
+    <li>Open <strong>AI tools</strong> in KirakuStore and create a token with <strong>read and write</strong> access.</li>
+    <li>Paste it below. It stays on this device and is only sent to kirakustore.com.</li>
+  </ol>
+
+  <label for="token">Token<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="kk_..."></label>
+  <label for="prefix">Shortcut prefix<input id="prefix" type="text" maxlength="3" autocomplete="off" spellcheck="false" placeholder=";;"></label>
+  <p class="hint">In any text field, type the prefix and a keyword, then press Space or Tab. The keyword becomes your item. Use the same prefix in KirakuStore under Ranking, then Shortcuts. Reload open tabs after changing it.</p>
+
+  <div class="row">
+    <button id="save" class="primary" type="button">Save</button>
+    <button id="test" class="ghost" type="button">Test connection</button>
+    <button id="clear" class="ghost" type="button">Remove token</button>
+  </div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <h2>Shortcuts and keys</h2>
+  <p class="hint">Save the current page with the toolbar button or <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd>. Change the key under <code>chrome://extensions/shortcuts</code>. Right click a page, link or selection to save it.</p>
+</main>
 <script src="shared.js"></script>
 <script src="options.js"></script>
 </body>

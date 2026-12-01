@@ -2,30 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Save to KirakuStore</title>
-<style>
-  :root { color-scheme: dark light; }
-  body { margin: 0; padding: 18px; width: 320px; font: 14px/1.45 system-ui, sans-serif; background: #04050a; color: #f2f3f6; }
-  @media (prefers-color-scheme: light) { body { background: #fbfbfa; color: #111; } }
-  h1 { margin: 0 0 14px; font: 400 22px/1 Georgia, "Iowan Old Style", serif; letter-spacing: -.02em; }
-  label { display: block; margin: 10px 0; font-size: 12px; opacity: .75; }
-  input { width: 100%; box-sizing: border-box; margin-top: 5px; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(128,128,140,.35); background: transparent; color: inherit; font: inherit; outline: 0; transition: border-color .2s, box-shadow .25s; }
-  input:focus { border-color: currentColor; box-shadow: 0 0 0 3px rgba(128,128,140,.25); }
-  button { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 0; background: #f2f3f6; color: #04050a; font: inherit; font-weight: 600; cursor: pointer; transition: transform .3s, opacity .2s; }
-  @media (prefers-color-scheme: light) { button { background: #111; color: #fff; } }
-  button:hover:not([disabled]) { transform: translateY(-1px); }
-  button[disabled] { opacity: .55; cursor: default; }
-  #msg { min-height: 18px; margin: 10px 0 0; font-size: 12px; opacity: .85; }
-  a { color: inherit; opacity: .7; font-size: 12px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KirakuStore</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="popup.css">
 </head>
 <body>
-<h1>KirakuStore</h1>
-<label>Title<input id="title" maxlength="200"></label>
-<label>Tag<input id="tag" maxlength="40" value="saved"></label>
-<button id="save" type="button">Save this page</button>
-<p id="msg" role="status"></p>
-<p><a href="#" id="opts">Options</a></p>
+<header>
+  <h1>KirakuStore</h1>
+  <button id="opts" class="icon" type="button" aria-label="Options" title="Options">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+  </button>
+</header>
+
+<main id="app" hidden>
+  <div class="tabs" role="tablist" aria-label="KirakuStore">
+    <button id="tab-save" role="tab" aria-selected="true" aria-controls="pane-save" type="button">Save</button>
+    <button id="tab-find" role="tab" aria-selected="false" aria-controls="pane-find" tabindex="-1" type="button">Find</button>
+  </div>
+
+  <section id="pane-save" role="tabpanel" aria-labelledby="tab-save">
+    <label for="title">Title<input id="title" type="text" maxlength="200" autocomplete="off"></label>
+    <label for="tag">Tag<input id="tag" type="text" maxlength="40" value="saved" autocomplete="off" spellcheck="false"></label>
+    <label id="selrow" class="check" hidden><input id="usesel" type="checkbox"><span>Save the selected text as a snippet</span></label>
+    <button id="save" class="primary" type="button">Save this page</button>
+  </section>
+
+  <section id="pane-find" role="tabpanel" aria-labelledby="tab-find" hidden>
+    <input id="q" type="search" maxlength="80" placeholder="Search your library" aria-label="Search your library" autocomplete="off">
+    <ul id="results" aria-live="polite"></ul>
+  </section>
+</main>
+
+<main id="setup" hidden>
+  <p class="lead">Connect your library to start saving.</p>
+  <p class="hint">Create a token in KirakuStore under AI tools, with read and write access, then paste it in the options.</p>
+  <button id="open-opts" class="primary" type="button">Open options</button>
+</main>
+
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
 <script src="shared.js"></script>
 <script src="popup.js"></script>
 </body>

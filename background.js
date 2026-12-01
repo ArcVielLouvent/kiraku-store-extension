@@ -10,14 +10,18 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => MENUS.forEach((m) => chrome.contextMenus.create(m)));
 });
 
-function flash(tabId, ok) {
-  chrome.action.setBadgeBackgroundColor({ color: ok ? "#2e7d32" : "#b71c1c" });
-  chrome.action.setBadgeText({ text: ok ? "OK" : "!", tabId });
-  setTimeout(() => chrome.action.setBadgeText({ text: "", tabId }), 2500);
-}
+const isWeb = (url) => typeof url === "string" && /^https?:\/\//.test(url);
 
-function isWeb(url) {
-  return typeof url === "string" && /^https?:\/\//.test(url);
+// The toolbar shows the result for a moment, and its tooltip says why when it failed.
+function flash(tabId, ok, reason) {
+  const target = tabId ? { tabId } : {};
+  chrome.action.setBadgeBackgroundColor({ color: ok ? "#262626" : "#7f1d1d", ...target });
+  chrome.action.setBadgeText({ text: ok ? "OK" : "!", ...target });
+  if (!ok && reason) chrome.action.setTitle({ title: "KirakuStore: " + reason, ...target });
+  setTimeout(() => {
+    chrome.action.setBadgeText({ text: "", ...target });
+    chrome.action.setTitle({ title: "KirakuStore", ...target });
+  }, 3500);
 }
 
 async function save(info, tab) {
@@ -29,9 +33,9 @@ async function save(info, tab) {
   } else if (isWeb(tab && tab.url)) {
     payload = { kind: "link", title: ((tab.title || tab.url) + "").slice(0, 200), body: "", url: tab.url, tag: "saved" };
   }
-  if (!payload) return flash(tab && tab.id, false);
+  if (!payload) return flash(tab && tab.id, false, "Only web pages can be saved.");
   const r = await kirakuSave(payload);
-  flash(tab && tab.id, r.ok);
+  flash(tab && tab.id, r.ok, r.error);
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => { save(info, tab); });

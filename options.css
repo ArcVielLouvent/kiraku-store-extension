@@ -1,0 +1,12 @@
+body { padding: 56px 20px; }
+main { max-width: 520px; margin: 0 auto; }
+h1 { font-size: 34px; margin-bottom: 8px; }
+h2 { margin: 40px 0 8px; font: 400 20px/1.2 var(--serif); letter-spacing: -.01em; }
+.lead { margin: 0 0 24px; color: var(--mute); }
+.steps { margin: 0 0 28px; padding-left: 20px; color: var(--mute); font-size: 14px; }
+.steps li { margin: 0 0 6px; }
+.steps strong { color: var(--fg); font-weight: 500; }
+.hint { margin: -4px 0 20px; color: var(--mute); font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row .primary { width: auto; min-width: 96px; }
+kbd, code { padding: 1px 6px; border: 1px solid var(--line); font: 12px var(--mono); }
