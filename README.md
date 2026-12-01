@@ -35,7 +35,3 @@ Works in Chrome, Edge and Brave (Manifest V3). A Chrome Web Store listing will c
 - `icons/`: toolbar and store icons.
 
 The source of truth is `apps/web/public/extension` in the main KirakuStore repository, which is also what the website serves.
-
-## License
-
-MIT. See `LICENSE`.
